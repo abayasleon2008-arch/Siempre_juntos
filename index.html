@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f8eeea" />
+  <meta name="description" content="Una página interactiva con música, recuerdos, letras sincronizadas y una pareja de figuras 3D original." />
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="./icons/icon-192.png" type="image/png" sizes="192x192" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="stylesheet" href="./styles.css" />
+  <title>Siempre juntos · Una historia para recordar</title>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="#inicio" aria-label="Siempre juntos, inicio">
+      <span class="brand-mark">S<span>+</span>J</span>
+      <span class="brand-name">Siempre juntos</span>
+    </a>
+    <nav class="main-nav" aria-label="Navegación principal">
+      <a href="#historia">La historia</a>
+      <a href="#cancion">La canción</a>
+      <a href="#recuerdo">Un recuerdo</a>
+    </nav>
+    <button class="icon-button install-button" id="installButton" type="button" hidden aria-label="Instalar en el dispositivo" title="Instalar en el dispositivo">
+      <span aria-hidden="true">⇩</span>
+    </button>
+  </header>
+
+  <main>
+    <section class="hero section-wrap" id="inicio" aria-labelledby="heroTitle">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> UN PEQUEÑO UNIVERSO PARA DOS</p>
+        <h1 id="heroTitle">Hay historias<br />que <em>merecen</em><br />sonar siempre.</h1>
+        <p class="hero-intro">Una canción, un recuerdo y dos figuras que cobran vida. Pulsa reproducir y deja que esta historia vuelva a comenzar.</p>
+        <div class="hero-actions">
+          <button class="button button-primary" id="startStoryButton" type="button">
+            <span class="button-play" aria-hidden="true">▶</span>
+            <span id="startStoryLabel">Escuchar nuestra canción</span>
+          </button>
+          <a class="text-link" href="#historia">Descubrir la historia <span aria-hidden="true">↘</span></a>
+        </div>
+        <div class="hero-note"><span class="note-heart" aria-hidden="true">♥</span> Hecho con recuerdos, música y cariño.</div>
+      </div>
+
+      <div class="scene-card" id="historia">
+        <div class="scene-card-heading">
+          <div>
+            <p class="eyebrow">NUESTRA ESCENA</p>
+            <h2>Siempre a tu lado</h2>
+          </div>
+          <span class="scene-live"><span></span> FIGURAS 3D</span>
+        </div>
+        <div class="viewer-shell">
+          <div id="viewer" class="viewer" aria-label="Escena 3D interactiva de la pareja" role="img">
+            <div class="loading" id="loading">Preparando nuestra escena…</div>
+            <div class="memory-photo-overlay" id="memoryPhotoOverlay" hidden aria-hidden="true">
+              <img id="memoryPhotoImage" alt="Fotografía especial" />
+              <span>Un recuerdo para guardar ❤️</span>
+            </div>
+            <div class="viewer-hint"><span class="hint-dot"></span> Arrastra para girar · Pellizca para acercar</div>
+          </div>
+        </div>
+        <div class="scene-controls">
+          <div class="scene-control-row">
+            <button class="scene-control-button" id="playButton" type="button" aria-pressed="true">
+              <span id="playIcon" aria-hidden="true">Ⅱ</span><span id="playLabel">Pausar movimiento</span>
+            </button>
+            <button class="scene-control-button" id="waveButton" type="button" aria-pressed="false">
+              <span aria-hidden="true">✧</span><span>Hacer que saluden</span>
+            </button>
+          </div>
+          <div class="scene-control-row scene-control-row-secondary">
+            <label class="scene-toggle"><span>Giro automático</span><input type="checkbox" id="orbitToggle" checked /><span class="toggle-ui"></span></label>
+            <button class="scene-text-button" id="resetViewButton" type="button">Recentrar vista ↺</button>
+            <button class="scene-text-button export-button" id="exportButton" type="button">Descargar figura GLB ↓</button>
+          </div>
+          <p class="scene-footnote" id="sceneStatus" role="status">Modelos originales conservados · Animación reactiva a la música</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="music-section section-wrap" id="cancion" aria-labelledby="musicTitle">
+      <div class="section-heading">
+        <p class="eyebrow">DALE PLAY A ESTE MOMENTO</p>
+        <h2 id="musicTitle">Que la música<br /><em>nos encuentre.</em></h2>
+        <p>La canción original acompaña la escena. Las figuras se mueven suavemente con el ritmo y la letra aparece a medida que avanza la reproducción.</p>
+      </div>
+
+      <div class="music-card">
+        <div class="music-card-top">
+          <div class="vinyl-art" aria-hidden="true"><div class="vinyl-center">♥</div></div>
+          <div class="track-meta">
+            <span class="track-kicker">NUESTRA CANCIÓN</span>
+            <h3>Un recuerdo hecho melodía</h3>
+            <p>Audio original incluido en tu regalo</p>
+          </div>
+          <div class="sound-bars" id="soundBars" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+        </div>
+
+        <audio id="audio" preload="metadata">
+          <source src="./assets/cancion-original.mp3" type="audio/mpeg" />
+          Tu navegador no puede reproducir este archivo de audio.
+        </audio>
+
+        <div class="player-controls">
+          <button class="player-play" id="musicPlayButton" type="button" aria-label="Reproducir canción"><span id="musicPlayIcon" aria-hidden="true">▶</span></button>
+          <div class="timeline-wrap">
+            <div class="timeline-labels"><span id="currentTime">0:00</span><span id="duration">0:00</span></div>
+            <input class="timeline" id="seekBar" type="range" min="0" max="1000" value="0" step="1" aria-label="Posición de la canción" />
+          </div>
+          <div class="volume-wrap">
+            <button class="volume-button" id="muteButton" type="button" aria-label="Silenciar" title="Silenciar">♫</button>
+            <input id="volumeSlider" class="volume-slider" type="range" min="0" max="1" value="0.78" step="0.01" aria-label="Volumen" />
+          </div>
+        </div>
+        <div class="player-bottomline"><span id="playbackStatus">Preparada para reproducir</span><span>MP3 · 44.1 kHz</span></div>
+      </div>
+
+      <div class="lyrics-card">
+        <div class="lyrics-topline">
+          <span class="lyrics-kicker"><span class="lyrics-dot"></span> LA LETRA, MOMENTO A MOMENTO</span>
+          <button class="subtle-button" id="toggleSyncEditor" type="button" aria-expanded="false" aria-controls="syncEditor">Ajustar sincronización <span aria-hidden="true">⌄</span></button>
+        </div>
+        <div class="lyrics-stage" aria-live="polite" aria-atomic="true">
+          <p class="lyric-previous" id="previousLyric">La letra aparecerá aquí cuando comience la canción.</p>
+          <p class="lyric-current" id="currentLyric">Pulsa reproducir<br />y deja que hable la música.</p>
+          <p class="lyric-next" id="nextLyric">Cada recuerdo tiene su propia melodía.</p>
+        </div>
+        <div class="lyrics-bottomline"><span id="lyricPosition">Letra sincronizada · 0 / 35</span><span class="sync-note">Tiempos iniciales ajustables</span></div>
+        <div class="sync-editor" id="syncEditor" hidden>
+          <div class="sync-editor-copy">
+            <strong>Calibra las entradas de cada frase</strong>
+            <p>Las marcas incluidas son una guía inicial calculada a partir de la duración de la pista. Ajusta los tiempos al escuchar el audio; los cambios se guardan en este navegador.</p>
+          </div>
+          <label class="editor-label" for="lrcEditor">Archivo de sincronización (formato LRC)</label>
+          <textarea id="lrcEditor" rows="8" spellcheck="false" aria-describedby="lrcHelp"></textarea>
+          <p class="editor-help" id="lrcHelp">Formato: [mm:ss.xx]Texto de la frase. Conserva una marca por línea.</p>
+          <div class="editor-actions">
+            <button class="button button-small button-primary" id="applyLrcButton" type="button">Aplicar y guardar</button>
+            <button class="button button-small button-outline" id="downloadLrcButton" type="button">Descargar .LRC</button>
+            <button class="text-button" id="resetLrcButton" type="button">Restaurar tiempos iniciales</button>
+          </div>
+          <p class="editor-status" id="editorStatus" role="status"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="memory-section section-wrap" id="recuerdo" aria-labelledby="memoryTitle">
+      <div class="memory-image-card">
+        <button class="memory-image-button" id="openPhotoButton" type="button" aria-label="Ampliar la ilustración original">
+          <img src="./assets/images.jpg" alt="Ilustración navideña original: un árbol decorado con pequeños motivos florales, regalos y una estrella." loading="lazy" />
+          <span class="image-expand" aria-hidden="true">↗</span>
+        </button>
+        <span class="image-caption">UNA ILUSTRACIÓN DE TU ARCHIVO ORIGINAL</span>
+      </div>
+      <div class="memory-copy">
+        <p class="eyebrow">UN DETALLE QUE TAMBIÉN CUENTA</p>
+        <h2 id="memoryTitle">Los pequeños<br /><em>detalles permanecen.</em></h2>
+        <p>La imagen que venía en tu paquete acompaña esta página como fondo y como recuerdo. Se conserva tal como fue entregada, sin reemplazarla por imágenes inventadas.</p>
+        <button class="text-link-button" id="openPhotoTextButton" type="button">Ver ilustración completa <span aria-hidden="true">↗</span></button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span class="footer-heart" aria-hidden="true">♥</span>
+    <p>Siempre juntos <span>·</span> Una historia para volver a escuchar.</p>
+    <a href="#inicio">Volver arriba ↑</a>
+  </footer>
+
+  <dialog class="photo-dialog" id="photoDialog" aria-label="Ilustración original ampliada">
+    <button class="dialog-close" id="closePhotoButton" type="button" aria-label="Cerrar imagen">×</button>
+    <img src="./assets/images.jpg" alt="Ilustración navideña original del archivo regalo.zip." />
+    <p>Ilustración original · regalo.zip</p>
+  </dialog>
+
+  <div class="experience-gate" id="welcomeGate" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+    <div class="experience-gate-card">
+      <p class="eyebrow">UN DETALLE HECHO CON CARIÑO</p>
+      <h2 id="welcomeTitle">Una sorpresa<br /><em>para ti.</em></h2>
+      <p class="experience-message" id="welcomeMessage"></p>
+      <button class="button button-primary experience-action" id="enterExperienceButton" type="button">
+        <span class="button-play" aria-hidden="true">▶</span>
+        <span>INICIAR SORPRESA ❤️</span>
+      </button>
+      <p class="gate-note">La música comenzará cuando pulses el botón.</p>
+    </div>
+  </div>
+
+  <div class="experience-gate experience-gate-final" id="finalGate" role="dialog" aria-modal="true" aria-labelledby="finalTitle" hidden>
+    <div class="experience-gate-card">
+      <p class="eyebrow">FIN DE ESTA PEQUEÑA HISTORIA</p>
+      <h2 id="finalTitle">Un recuerdo<br /><em>para siempre.</em></h2>
+      <p class="experience-message" id="finalMessage"></p>
+      <button class="button button-primary experience-action" id="restartExperienceButton" type="button">
+        <span class="button-play" aria-hidden="true">↻</span>
+        <span>VOLVER A VIVIR ESTA SORPRESA ❤️</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
